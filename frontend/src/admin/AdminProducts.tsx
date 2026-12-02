@@ -27,22 +27,24 @@ export default function AdminProducts() {
           {Object.entries(categoryName).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
         </select>
       </div>
-      <div className="overflow-x-auto border border-[var(--line-light)] bg-white">
-        <table className="w-full text-sm" data-testid="admin-products-table">
+      <div className="surface-elevated overflow-x-auto">
+        <table className="w-full text-sm tabular-nums" data-testid="admin-products-table">
           <thead className="bg-cream-2 text-left text-xs uppercase tracking-[0.12em] text-ink-muted">
-            <tr><th className="px-4 py-3">Produto</th><th className="px-4 py-3">Categoria</th><th className="px-4 py-3">Preço</th><th className="px-4 py-3">Variações</th><th className="px-4 py-3">Estoque</th><th className="px-4 py-3"><span className="sr-only">Ações</span></th></tr>
+            <tr><th className="px-4 py-3">Produto</th><th className="px-4 py-3">Categoria</th><th className="px-4 py-3">Preço</th><th className="px-4 py-3">Variações</th><th className="px-4 py-3">Estoque</th><th className="px-4 py-3 text-right"><span className="sr-only">Ações</span></th></tr>
           </thead>
           <tbody className="divide-y divide-[var(--line-light)]">
             {list.map((p) => (
-              <tr key={p.id} data-testid={`admin-product-row-${p.id}`}>
-                <td className="px-4 py-3"><span className="flex items-center gap-2">{p.name}{p.isExample && <ExampleBadge />}</span></td>
+              <tr key={p.id} className="transition-colors hover:bg-cream/60" data-testid={`admin-product-row-${p.id}`}>
+                <td className="px-4 py-3"><span className="flex flex-wrap items-center gap-2 font-normal text-ink">{p.name}{p.isExample && <ExampleBadge />}</span></td>
                 <td className="px-4 py-3 text-ink-muted">{categoryName[p.category]}</td>
-                <td className="px-4 py-3">{formatBRL(p.price)}</td>
+                <td className="px-4 py-3 font-medium">{formatBRL(p.price)}</td>
                 <td className="px-4 py-3">{p.variants.length}</td>
                 <td className="px-4 py-3">{p.variants.reduce((n, v) => n + v.stock, 0)}</td>
                 <td className="px-4 py-3 text-right">
-                  <Link to={`/admin/produtos/${p.id}`} className="link-underline text-xs uppercase tracking-[0.14em]" data-testid={`admin-edit-${p.id}`}>Editar</Link>
-                  <Phase2Button label="Excluir" testId={`admin-delete-${p.id}`} onClick={() => phase2("Excluir produto")} />
+                  <span className="inline-flex items-center justify-end gap-3">
+                    <Link to={`/admin/produtos/${p.id}`} className="link-underline text-xs uppercase tracking-[0.14em]" data-testid={`admin-edit-${p.id}`}>Editar</Link>
+                    <Phase2Button label="Excluir" testId={`admin-delete-${p.id}`} onClick={() => phase2("Excluir produto")} />
+                  </span>
                 </td>
               </tr>
             ))}

@@ -52,7 +52,7 @@ export default function AdminProductForm() {
       <AdminHeader title={id ? "Editar produto" : "Novo produto"} description="Os campos mudam conforme a categoria. Nada é gravado nesta fase." action={<Link to="/admin/produtos" className="link-underline text-xs uppercase tracking-[0.14em]" data-testid="admin-back-to-products">Voltar à lista</Link>} />
       <form onSubmit={onSubmit} className="grid max-w-4xl gap-8 lg:grid-cols-[1fr_300px]" data-testid="admin-product-form">
         <div className="space-y-6">
-          <section className="space-y-4 border border-[var(--line-light)] bg-white p-5">
+          <section className="surface-elevated space-y-4 p-5">
             <h2 className="text-sm font-medium">Informações básicas</h2>
             <Field id="p-cat" label="Categoria">
               <select id="p-cat" value={category} onChange={(e) => setCategory(e.target.value as CategorySlug)} className={input} data-testid="admin-form-category">
@@ -61,7 +61,7 @@ export default function AdminProductForm() {
             </Field>
             <Field id="p-name" label="Nome"><input id="p-name" value={name} onChange={(e) => setName(e.target.value)} required className={input} data-testid="admin-form-name" /></Field>
             <div className="grid gap-4 sm:grid-cols-2">
-              <Field id="p-price" label="Preço (R$)"><input id="p-price" type="number" min="0" step="0.01" inputMode="decimal" value={price} onChange={(e) => setPrice(e.target.value)} required className={input} data-testid="admin-form-price" /></Field>
+              <Field id="p-price" label="Preço (R$)"><input id="p-price" type="number" min="0" step="0.01" inputMode="decimal" value={price} onChange={(e) => setPrice(e.target.value)} required className={`${input} tabular-nums`} data-testid="admin-form-price" /></Field>
               {(category === "roupas" || category === "calcados") && (
                 <Field id="p-gender" label="Para quem">
                   <select id="p-gender" className={input} defaultValue={existing?.gender ?? "feminino"} data-testid="admin-form-gender"><option value="feminino">Feminino</option><option value="masculino">Masculino</option><option value="unissex">Unissex</option></select>
@@ -71,7 +71,7 @@ export default function AdminProductForm() {
             <Field id="p-desc" label="Descrição"><textarea id="p-desc" rows={4} value={description} onChange={(e) => setDescription(e.target.value)} className="field py-2" data-testid="admin-form-description" /></Field>
           </section>
 
-          <section className="space-y-4 border border-[var(--line-light)] bg-white p-5" data-testid={`admin-form-section-${category}`}>
+          <section className="surface-elevated space-y-4 p-5" data-testid={`admin-form-section-${category}`}>
             <h2 className="text-sm font-medium">Variações — {categories.find((c) => c.value === category)?.label}</h2>
             {category === "roupas" && (
               <>
@@ -115,7 +115,7 @@ export default function AdminProductForm() {
         </div>
 
         <aside className="space-y-6">
-          <section className="border border-[var(--line-light)] bg-white p-5">
+          <section className="surface-elevated p-5">
             <h2 className="text-sm font-medium">Fotos</h2>
             <label className="mt-3 flex min-h-32 cursor-pointer flex-col items-center justify-center gap-2 border border-dashed border-[var(--line-light)] p-4 text-center text-xs text-ink-muted hover:border-ink">
               <ImagePlus className="h-5 w-5" strokeWidth={1.5} />

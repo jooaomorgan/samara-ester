@@ -20,14 +20,28 @@ export function FavoriteButton({ productId, name, className = "" }: { productId:
   return (
     <motion.button
       type="button"
-      onClick={(e) => { e.preventDefault(); e.stopPropagation(); toggle(productId); }}
-      whileTap={reduce ? undefined : { scale: 0.85 }}
+      onClick={(e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        toggle(productId);
+      }}
+      whileTap={reduce ? undefined : { scale: 0.88 }}
       aria-pressed={active}
       aria-label={active ? `Remover ${name} dos favoritos` : `Adicionar ${name} aos favoritos`}
       data-testid={`favorite-toggle-${productId}`}
-      className={`grid h-11 w-11 place-items-center rounded-full border border-[var(--line-light)] bg-cream/85 text-ink backdrop-blur-sm transition-colors duration-200 ${active ? "text-cherry" : ""} ${className}`}
+      className={`grid h-11 w-11 place-items-center rounded-full border shadow-sm transition-colors duration-200 ${
+        active
+          ? "border-cherry/45 bg-white text-cherry"
+          : "border-[var(--line-light)] bg-[#FAF7F2]/95 text-ink hover:border-cherry/40 hover:bg-white"
+      } ${className}`}
     >
-      <motion.span key={String(active)} initial={reduce ? false : { scale: 0.6 }} animate={{ scale: 1 }} transition={{ type: "spring", stiffness: 420, damping: 18 }} className="grid place-items-center">
+      <motion.span
+        key={String(active)}
+        initial={reduce ? false : { scale: 0.65 }}
+        animate={{ scale: 1 }}
+        transition={{ type: "spring", stiffness: 420, damping: 18 }}
+        className="grid place-items-center"
+      >
         <CherryIcon filled={active} />
       </motion.span>
     </motion.button>

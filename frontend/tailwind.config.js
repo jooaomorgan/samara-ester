@@ -19,6 +19,7 @@ module.exports = {
           DEFAULT: "var(--cherry)",
           bright: "var(--cherry-bright)",
         },
+        gold: "var(--gold)",
         blossom: "var(--blossom)",
         cream: {
           DEFAULT: "var(--cream)",

@@ -1,7 +1,8 @@
-import { motion, useReducedMotion } from "framer-motion";
+import { motion, useReducedMotion, type Variants } from "framer-motion";
 
 export function CherryBranch({ className = "", ...rest }: { className?: string } & Record<`data-${string}`, string>) {
   const reduce = useReducedMotion();
+  // Cast via unknown: csstype's CSS `pathLength` (string) intersects with motion-dom's SVG `pathLength` (number) under @types/react 19.3.
   const draw = {
     hidden: { pathLength: 0, opacity: 0 },
     show: (i: number) => ({
@@ -9,7 +10,7 @@ export function CherryBranch({ className = "", ...rest }: { className?: string }
       opacity: 1,
       transition: reduce ? { duration: 0 } : { pathLength: { delay: 0.3 + i * 0.25, duration: 1.6, ease: "easeInOut" }, opacity: { delay: 0.3 + i * 0.25, duration: 0.3 } },
     }),
-  };
+  } as unknown as Variants;
   const blossom = (cx: number, cy: number, r: number, i: number) => (
     <motion.g key={`${cx}-${cy}`} custom={i} variants={draw} initial="hidden" animate="show" stroke="currentColor" strokeWidth="1" fill="none">
       {[0, 72, 144, 216, 288].map((a) => (
